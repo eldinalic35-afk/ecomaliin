@@ -1,0 +1,30 @@
+name: Mise à jour du catalogue ÉcoMalin
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * *'
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Importer le flux Awin autorisé
+        env:
+          AWIN_FEED_URL: ${{ secrets.AWIN_FEED_URL }}
+        run: python scripts/sync_catalog.py
+      - name: Enregistrer le catalogue
+        run: |
+          if git diff --quiet -- data/products.json; then
+            echo "Aucune mise à jour."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/products.json
+            git commit -m "Mise à jour automatique du catalogue"
+            git push
+          fi
