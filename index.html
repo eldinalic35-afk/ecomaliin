@@ -1,91 +1,12 @@
 <!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#146c43">
-  <meta name="description" content="ÉcoMalin : repérez des offres et comparez avant d'acheter.">
-  <link rel="manifest" href="manifest.json">
-  <title>ÉcoMalin — Les bons plans utiles</title>
-  <style>
-    :root{--green:#146c43;--mint:#eaf6ef;--ink:#17231c;--muted:#66736b;--line:#e4ebe6}
-    *{box-sizing:border-box} body{margin:0;background:#f6f8f6;color:var(--ink);font:16px system-ui,-apple-system,Segoe UI,sans-serif}
-    header{background:linear-gradient(135deg,#105b38,#208653);color:white;padding:28px 18px 34px;border-radius:0 0 26px 26px}
-    .wrap{max-width:900px;margin:auto;padding:0 16px}
-    .brand{font-weight:800;font-size:23px;letter-spacing:-.5px}.tag{opacity:.88;font-size:13px;margin-top:3px}
-    h1{font-size:28px;line-height:1.12;margin:26px 0 8px;max-width:520px}
-    .sub{opacity:.9;margin:0 0 18px;font-size:14px}
-    .search{display:flex;gap:8px;background:white;padding:7px;border-radius:14px;max-width:620px}
-    .search input{min-width:0;flex:1;border:0;padding:10px;font-size:15px;outline:0;color:#17231c}
-    .search button,.primary{border:0;background:var(--green);color:white;padding:11px 15px;border-radius:10px;font-weight:700}
-    main{padding:22px 0 40px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:6px 0 13px}
-    h2{font-size:20px;margin:0}.hint{font-size:12px;color:var(--muted)}
-    .chips{display:flex;gap:8px;overflow:auto;padding:2px 0 14px}
-    .chip{white-space:nowrap;border:1px solid var(--line);background:white;border-radius:99px;padding:8px 13px;color:#334139}
-    .chip.active{background:var(--mint);border-color:#b9dfc6;color:var(--green);font-weight:700}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
-    .card{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:0 3px 14px #183d2410}
-    .emoji{height:82px;background:var(--mint);border-radius:12px;display:grid;place-items:center;font-size:38px}
-    .category{font-size:11px;color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:.6px;margin-top:13px}
-    .card h3{font-size:17px;margin:5px 0}.desc{font-size:13px;color:var(--muted);min-height:36px}
-    .price{font-weight:800;margin:12px 0 10px}.link{display:block;text-align:center;text-decoration:none;background:#edf5ef;color:var(--green);padding:10px;border-radius:10px;font-weight:700;font-size:13px}
-    .empty{background:white;border:1px dashed #cbd8ce;border-radius:14px;padding:22px;text-align:center;color:var(--muted);grid-column:1/-1}
-    .notice{margin:20px 0;background:#fff8e7;border:1px solid #f0dfb5;border-radius:13px;padding:13px;font-size:12px;color:#695426;line-height:1.5}
-    footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--muted);font-size:12px}
-    @media(min-width:700px){header{padding-top:34px}h1{font-size:36px}}
-  </style>
-</head>
-<body>
-<header>
-  <div class="wrap">
-    <div class="brand">🍃 ÉcoMalin</div><div class="tag">Les bons plans utiles, au même endroit</div>
-    <h1>Fais de meilleurs achats, sans perdre ton temps.</h1>
-    <p class="sub">Explore les sélections et compare avant de commander.</p>
-    <form class="search" id="searchForm">
-      <input id="searchInput" type="search" placeholder="Rechercher : écouteurs, maison..." aria-label="Rechercher une offre">
-      <button type="submit">Rechercher</button>
-    </form>
-  </div>
-</header>
-<main class="wrap">
-  <div class="sectionhead"><h2>Explorer les catégories</h2><span class="hint">Démo</span></div>
-  <nav class="chips" id="filters" aria-label="Catégories">
-    <button class="chip active" data-category="Tout">Tout</button>
-    <button class="chip" data-category="Technologie">Technologie</button>
-    <button class="chip" data-category="Maison">Maison</button>
-    <button class="chip" data-category="Automobile">Automobile</button>
-    <button class="chip" data-category="Mode">Mode</button>
-  </nav>
-  <div class="sectionhead"><h2>Idées à découvrir</h2><span class="hint" id="count"></span></div>
-  <section class="grid" id="offers"></section>
-  <div class="notice"><strong>Important :</strong> les articles affichés sont des exemples de démonstration. Aucun lien commercial ni programme d'affiliation n'est encore connecté. Avant publication, ajoute des offres réelles, vérifie les prix et indique clairement les liens affiliés. Une commission éventuelle ne doit jamais influencer la présentation honnête des offres.</div>
-</main>
-<footer><div class="wrap">© <span id="year"></span> ÉcoMalin · Projet indépendant. Les prix et disponibilités doivent être vérifiés chez le vendeur.</div></footer>
-<script>
-const demoOffers = [
- {name:"Écouteurs sans fil",cat:"Technologie",emoji:"🎧",desc:"Exemple de sélection audio pour le quotidien.",price:"Prix à vérifier"},
- {name:"Lampe de bureau LED",cat:"Maison",emoji:"💡",desc:"Une idée pratique pour aménager son espace.",price:"Prix à vérifier"},
- {name:"Accessoires auto",cat:"Automobile",emoji:"🚗",desc:"Équipements et accessoires à comparer.",price:"Prix à vérifier"},
- {name:"Sac polyvalent",cat:"Mode",emoji:"🎒",desc:"Une idée d'accessoire pour tous les jours.",price:"Prix à vérifier"},
- {name:"Chargeur USB-C",cat:"Technologie",emoji:"🔌",desc:"Compare les caractéristiques et la compatibilité.",price:"Prix à vérifier"},
- {name:"Rangement maison",cat:"Maison",emoji:"🧺",desc:"Des idées pour organiser son intérieur.",price:"Prix à vérifier"}
-];
-let selected = "Tout", query = "";
-const offers = document.getElementById("offers");
-function render(){
- const list = demoOffers.filter(o => (selected==="Tout" || o.cat===selected) && (o.name+" "+o.cat+" "+o.desc).toLowerCase().includes(query));
- document.getElementById("count").textContent = list.length+" résultat(s)";
- offers.innerHTML = list.length ? list.map(o=>`<article class="card"><div class="emoji" aria-hidden="true">${o.emoji}</div><div class="category">${o.cat}</div><h3>${o.name}</h3><div class="desc">${o.desc}</div><div class="price">${o.price}</div><span class="link">Lien partenaire à configurer</span></article>`).join("") : '<div class="empty">Aucun résultat. Essaie un autre mot ou une autre catégorie.</div>';
-}
-document.getElementById("filters").addEventListener("click",e=>{
- const b=e.target.closest("button[data-category]"); if(!b)return;
- selected=b.dataset.category;
- document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b)); render();
-});
-document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();query=document.getElementById("searchInput").value.trim().toLowerCase();render()});
-document.getElementById("year").textContent=new Date().getFullYear();
-if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
-render();
-</script>
-</body>
-</html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101b17"><meta name="description" content="ÉcoMalin sélectionne des idées shopping et bons plans."><title>ÉcoMalin — Le shopping malin</title><link rel="manifest" href="./manifest.json"><link rel="stylesheet" href="./styles.css"></head>
+<body><div class="top">LES BONNES TROUVAILLES, SANS PERDRE DE TEMPS</div>
+<header><a class="brand" href="./"><b>é</b><span>ÉcoMalin<small>LE SHOPPING PLUS INTELLIGENT</small></span></a><nav><a href="./">Accueil</a><a href="#offres">Sélections</a><a href="./a-propos.html">À propos</a><a href="./contact.html">Contact</a></nav><a class="cta" href="#offres">Explorer ↗</a></header>
+<main><section class="hero"><div><p class="eyebrow">✦ DES IDÉES POUR ACHETER MIEUX</p><h1>Le bon choix.<br><i>Au bon moment.</i></h1><p class="lead">Des trouvailles utiles, des produits à comparer et des sélections pensées pour simplifier vos achats.</p><a class="button" href="#offres">Explorer les sélections →</a><p class="proof">✦ Sélections thématiques　 ✦ Liens vers les marchands</p></div><div class="art"><div class="shape"></div><div class="tile back">À DÉCOUVRIR<strong>Le quotidien,<br>en mieux.</strong>✳</div><div class="tile front"><small>ÉCOMALIN · SÉLECTION</small><span>✦</span><strong>Les bonnes<br>trouvailles.</strong><small>Des idées qui font la différence.</small></div></div></section>
+<section class="steps"><span><b>01</b> Explorer par univers</span><span><b>02</b> Comparer avant d'acheter</span><span><b>03</b> Choisir son marchand</span></section>
+<section class="catalog" id="offres"><div class="heading"><div><p class="eyebrow green">LA SÉLECTION ÉCOMALIN</p><h2>À découvrir <i>en ce moment</i></h2><p class="muted">Des idées shopping. Vérifiez le prix et la disponibilité chez le vendeur.</p></div><input id="search" type="search" placeholder="⌕  Rechercher un produit…" aria-label="Rechercher un produit"></div>
+<div class="filters" id="filters"><button class="active" data-category="Tout">Tout voir</button><button data-category="Technologie">Technologie</button><button data-category="Maison">Maison</button><button data-category="Automobile">Automobile</button><button data-category="Mode">Mode</button><button data-category="Beauté">Beauté</button><button data-category="Électroménager">Électroménager</button></div>
+<div class="count" id="count">Chargement…</div><div class="grid" id="products"></div><p class="empty" id="empty" hidden>Aucun produit ne correspond à cette recherche.</p><p class="muted center" id="updated"></p></section>
+<section class="editorial"><div><p class="eyebrow green">L'ESPRIT ÉCOMALIN</p><h2>Moins de recherche.<br><i>Plus de bons choix.</i></h2></div><p>ÉcoMalin rassemble des pistes et des sélections pour vous aider à découvrir des produits dans différents univers. Comparez les caractéristiques, les frais de livraison et les conditions du marchand.</p><a href="./a-propos.html">Découvrir notre démarche →</a></section></main>
+<footer><div class="brand"><b>é</b><span>ÉcoMalin<small>LE SHOPPING PLUS INTELLIGENT</small></span></div><p>Des idées shopping pour choisir en toute simplicité.</p><div class="footlinks"><a href="./a-propos.html">À propos</a><a href="./contact.html">Contact</a><a href="./mentions-legales.html">Mentions légales</a><a href="./confidentialite.html">Confidentialité</a></div><small>© <span id="year"></span> ÉcoMalin · Certains liens pourront être affiliés.</small></footer>
+<script src="./app.js" defer></script></body></html>
