@@ -1,0 +1,9 @@
+{
+  "name": "ÉcoMalin",
+  "short_name": "ÉcoMalin",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f8f6",
+  "theme_color": "#146c43",
+  "lang": "fr"
+}
