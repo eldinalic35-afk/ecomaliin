@@ -1,0 +1,66 @@
+{
+  "updated_at": null,
+  "source": "demo",
+  "products": [
+    {
+      "id": "demo-tech",
+      "name": "Écouteurs sans fil",
+      "category": "Technologie",
+      "description": "Exemple de fiche. Remplacez-la par une offre partenaire validée.",
+      "price": null,
+      "image": null,
+      "url": null,
+      "emoji": "🎧"
+    },
+    {
+      "id": "demo-home",
+      "name": "Lampe de bureau design",
+      "category": "Maison",
+      "description": "Une idée pour améliorer votre espace de travail.",
+      "price": null,
+      "image": null,
+      "url": null,
+      "emoji": "💡"
+    },
+    {
+      "id": "demo-auto",
+      "name": "Accessoires auto",
+      "category": "Automobile",
+      "description": "Comparez les équipements et leurs caractéristiques.",
+      "price": null,
+      "image": null,
+      "url": null,
+      "emoji": "🚗"
+    },
+    {
+      "id": "demo-fashion",
+      "name": "Sac du quotidien",
+      "category": "Mode",
+      "description": "Une idée d'accessoire à comparer chez les marchands.",
+      "price": null,
+      "image": null,
+      "url": null,
+      "emoji": "👜"
+    },
+    {
+      "id": "demo-beauty",
+      "name": "Soin visage",
+      "category": "Beauté",
+      "description": "Vérifiez la composition et les avis du vendeur.",
+      "price": null,
+      "image": null,
+      "url": null,
+      "emoji": "✿"
+    },
+    {
+      "id": "demo-appliance",
+      "name": "Petit électroménager",
+      "category": "Électroménager",
+      "description": "Comparez les fonctionnalités, garanties et prix.",
+      "price": null,
+      "image": null,
+      "url": null,
+      "emoji": "☕"
+    }
+  ]
+}
